@@ -9,85 +9,45 @@
 </head>
 
 <body>
+  <header class="cabecera">
+    <nav><a href="#inicio">Inicio</a><a href="#modelo">Visualización</a><a href="#glosario">Países</a></nav>
+    <a href="about.html">Ver más +</a>
+  </header>
 
-  <!--HOME-->
-  <section id="home" class="home">
-    <header class="grid-4 cabecera">
-      <div class="col-1">
-        <a href="#home" class="btn-nav">Home</a>
+  <section id="inicio" class="slide">
+    <h1 class="reveal">¿Cómo influyen las condiciones del entorno en el tránsito de personas mayores?</h1>
+    <a href="#modelo" class="flecha" aria-label="Bajar">↓</a>
+  </section>
+
+  <section id="modelo" class="slide">
+    <div class="reveal modelo">
+      <div class="barra">
+        <div class="ctl"><label for="f-dia">Día</label>
+          <select id="f-dia"><option value="">Todos</option></select></div>
+        <div class="ctl ctl-hora"><label>Horario <b id="t-hora"></b></label>
+          <input type="range" id="h-min" aria-label="Hora inicial"><input type="range" id="h-max" aria-label="Hora final"></div>
+        <ul id="capas" class="capas"></ul>
+        <button id="reset" type="button">Centrar</button>
       </div>
-      <nav class="col-3-4 nav-indice" aria-label="Índice">
-        <a href="#contexto" class="btn-nav">Contexto</a>
-        <a href="#investigacion" class="btn-nav">Investigación</a>
-        <a href="#resultados" class="btn-nav">Resultados</a>
-      </nav>
-    </header>
-
-    <div class="grid-4 hero">
-      <h1 class="titulo-principal">
-        ¿Cómo transitan el Barrio Puerto las personas mayores?
-      </h1>
-      <div class="hero-cta">
-        <a href="#parallax" class="btn-bajar" aria-label="Bajar">Explorar ↓</a>
-      </div>
-    </div>
-  </section>
-
-  <!--PARALLAX-->
-  <section id="parallax" class="parallax">
-    <div class="grid-4">
-      <div class="parallax-box" id="escenario-parallax"></div>
-    </div>
-  </section>
-
-  <!--INVESTIGACION-->
-  <section id="investigacion" class="investigacion">
-    <div class="grid-4">
-      <h2 class="titulo-seccion">Partes de la investigación</h2>
-
-      <article id="contexto" class="col-bloque col-izq">
-        <h3>01. Contexto Territorial</h3>
-        <p>
-          El Barrio Puerto presenta una topografía y trama urbana patrimonial que condiciona el desplazamiento cotidiano. Analizamos cómo las pendientes, veredas y puntos de descanso configuran la experiencia de caminar para quienes habitan el sector hace décadas.
-        </p>
-        <div class="recuadro-visual">
-          <span>[Espacio para esquema / mapa de contexto]</span>
-        </div>
-      </article>
-
-      <article id="resultados" class="col-bloque col-der">
-        <h3>02. Hallazgos y Resultados</h3>
-        <p>
-          El tránsito no es solo un traslado físico de un punto A a un punto B, sino una red de vínculos comunitarios. Los comercios de barrio, las plazas y los saludos cotidianos sostienen el sentido de seguridad y pertenencia.
-        </p>
-        <div class="recuadro-visual">
-          <span>[Espacio para esquema / síntesis de resultados]</span>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!--MODELO-->
-  <section id="modelo-visual" class="modelo-visual">
-    <div class="grid-4">
-      <h2 class="titulo-seccion">Modelo Visual</h2>
-
-      <div class="modelo-wrapper">
-        <aside class="modelo-panel">
-          <div class="panel-controles">
-            <button type="button" id="btn-reset" class="btn-mini">Centrar vista</button>
-            <span class="hint">Arrastra: rotar 360° · Rueda: zoom</span>
-          </div>
-          <ul id="lista-capas" class="lista-capas"></ul>
-        </aside>
-
-        <div id="visor-3d" class="visor-3d">
-          <div id="pila-3d" class="pila-3d"></div>
-        </div>
+      <div id="visor" class="visor">
+        <div id="pila" class="pila"></div>
+        <p class="hint">Arrastra: rotar · Rueda: zoom · Clic en un emoji: perfil</p>
+        <aside id="ficha" class="ficha" aria-hidden="true"></aside>
       </div>
     </div>
   </section>
 
-  <script src="script.js"></script>
+  <section id="glosario" class="slide">
+    <div class="reveal glosario">
+      <h2>Glosario</h2>
+      <dl>
+        <dt>Palabras</dt><dd>Emociones y aspectos que más se repiten entre los comentarios.</dd>
+        <dt>Emociones</dt><dd>Cada emoji es una persona encuestada: posición = horario y dificultad percibida (1–5); el emoji refleja la dificultad.</dd>
+        <dt>Territorio</dt><dd>Esquema del ambiente de la encuesta: calles, sentido del tránsito, paraderos, cruces y espacios de descanso (Chile y Argentina).</dd>
+        <dt>Diagrama de Venn</dt><dd>Dimensiones que influyeron en la opinión: calles y cruces, ruido e iluminación, descanso y otros aspectos.</dd>
+      </dl>
+    </div>
+  </section>
 </body>
+<script src="script.js"></script>
 </html>

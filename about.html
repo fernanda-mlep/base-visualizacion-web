@@ -9,6 +9,85 @@
   <script src="js/script.js" defer></script>
 </head>
 <body>
- 
+
+  <!--HOME-->
+  <section id="home" class="home">
+    <header class="grid-4 cabecera">
+      <div class="col-1">
+        <a href="#home" class="btn-nav">Home</a>
+      </div>
+      <nav class="col-3-4 nav-indice" aria-label="Índice">
+        <a href="#contexto" class="btn-nav">Contexto</a>
+        <a href="#investigacion" class="btn-nav">Investigación</a>
+        <a href="#resultados" class="btn-nav">Resultados</a>
+      </nav>
+    </header>
+
+    <div class="grid-4 hero">
+      <h1 class="titulo-principal">
+        ¿Cómo transitan el Barrio Puerto las personas mayores?
+      </h1>
+      <div class="hero-cta">
+        <a href="#parallax" class="btn-bajar" aria-label="Bajar">Explorar ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!--PARALLAX-->
+  <section id="parallax" class="parallax">
+    <div class="grid-4">
+      <div class="parallax-box" id="escenario-parallax"></div>
+    </div>
+  </section>
+
+  <!--INVESTIGACION-->
+  <section id="investigacion" class="investigacion">
+    <div class="grid-4">
+      <h2 class="titulo-seccion">Partes de la investigación</h2>
+
+      <article id="contexto" class="col-bloque col-izq">
+        <h3>01. Contexto Territorial</h3>
+        <p>
+          El Barrio Puerto presenta una topografía y trama urbana patrimonial que condiciona el desplazamiento cotidiano. Analizamos cómo las pendientes, veredas y puntos de descanso configuran la experiencia de caminar para quienes habitan el sector hace décadas.
+        </p>
+        <div class="recuadro-visual">
+          <span>[Espacio para esquema / mapa de contexto]</span>
+        </div>
+      </article>
+
+      <article id="resultados" class="col-bloque col-der">
+        <h3>02. Hallazgos y Resultados</h3>
+        <p>
+          El tránsito no es solo un traslado físico de un punto A a un punto B, sino una red de vínculos comunitarios. Los comercios de barrio, las plazas y los saludos cotidianos sostienen el sentido de seguridad y pertenencia.
+        </p>
+        <div class="recuadro-visual">
+          <span>[Espacio para esquema / síntesis de resultados]</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!--MODELO-->
+  <section id="modelo-visual" class="modelo-visual">
+    <div class="grid-4">
+      <h2 class="titulo-seccion">Modelo Visual</h2>
+
+      <div class="modelo-wrapper">
+        <aside class="modelo-panel">
+          <div class="panel-controles">
+            <button type="button" id="btn-reset" class="btn-mini">Centrar vista</button>
+            <span class="hint">Arrastra: rotar 360° · Rueda: zoom</span>
+          </div>
+          <ul id="lista-capas" class="lista-capas"></ul>
+        </aside>
+
+        <div id="visor-3d" class="visor-3d">
+          <div id="pila-3d" class="pila-3d"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
 </body>
 </html>
