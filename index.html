@@ -3,51 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¿Cómo transitan el Barrio Puerto las personas mayores?</title>
+  <title>Tránsito de personas mayores · Chile y Argentina</title>
+
+  <!-- Tipografía Inter (incluye ExtraLight 200 y Bold 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet (mapas interactivos) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+  <!-- SheetJS (lectura directa del Excel a JSON como respaldo) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
-
 <body>
-  <header class="cabecera">
-    <nav><a href="#inicio">Inicio</a><a href="#modelo">Visualización</a><a href="#glosario">Países</a></nav>
-    <a href="about.html">Ver más +</a>
+
+  <!-- CABECERA FIJA EN GRILLA DE 4 COLUMNAS -->
+  <header class="cabecera grid-4" id="cabecera">
+    <div class="col-1">
+      <a href="#inicio" class="nav-link" data-section="inicio">Inicio</a>
+    </div>
+    <div class="col-2">
+      <a href="#modelo" class="nav-link" data-section="modelo">Modelo</a>
+    </div>
+    <div class="col-4 nav-derecha">
+      <a href="about.html" class="nav-link">Investigación+</a>
+    </div>
   </header>
 
-  <section id="inicio" class="slide">
-    <h1 class="reveal">¿Cómo influyen las condiciones del entorno en el tránsito de personas mayores?</h1>
-    <a href="#modelo" class="flecha" aria-label="Bajar">↓</a>
+  <!-- MOMENTO 1: HOME / INTRODUCCIÓN -->
+  <section id="inicio" class="slide slide-home">
+    <div class="grid-4 home-contenido">
+      <h1 class="pregunta-principal">
+        ¿Cómo influyen las condiciones del entorno en el tránsito de las personas mayores?
+      </h1>
+    </div>
+    <a href="#modelo" class="flecha-bajar" aria-label="Ir al modelo de visualización">↓</a>
   </section>
 
-  <section id="modelo" class="slide">
-    <div class="reveal modelo">
-      <div class="barra">
-        <div class="ctl"><label for="f-dia">Día</label>
-          <select id="f-dia"><option value="">Todos</option></select></div>
-        <div class="ctl ctl-hora"><label>Horario <b id="t-hora"></b></label>
-          <input type="range" id="h-min" aria-label="Hora inicial"><input type="range" id="h-max" aria-label="Hora final"></div>
-        <ul id="capas" class="capas"></ul>
-        <button id="reset" type="button">Centrar</button>
+  <!-- MOMENTO 2: MODELO DE VISUALIZACIÓN -->
+  <section id="modelo" class="slide slide-modelo">
+    <div class="grid-4 modelo-layout">
+
+      <!-- COLUMNA 1: CONTROLES Y DIFICULTAD 1–5 -->
+      <aside class="panel-control" aria-label="Controles del modelo">
+        <div class="panel-bloque">
+          <p class="etiqueta">Territorio</p>
+          <div class="tabla-opciones" role="group" aria-label="Seleccionar país">
+            <button type="button" class="opcion-btn activo" data-pais="ambos">Ambos países</button>
+            <button type="button" class="opcion-btn" data-pais="Chile">Solo Chile</button>
+            <button type="button" class="opcion-btn" data-pais="Argentina">Solo Argentina</button>
+          </div>
+        </div>
+
+        <div class="panel-bloque">
+          <p class="etiqueta">Capas del mapa</p>
+          <div class="tabla-capas">
+            <label class="capa-item">
+              <input type="checkbox" id="capa-usuarios" checked>
+              <span>Perfiles de usuarios</span>
+            </label>
+            <label class="capa-item">
+              <input type="checkbox" id="capa-referencias" checked>
+              <span>Hitos del sector</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-bloque">
+          <div class="bloque-head">
+            <p class="etiqueta">Dificultad de tránsito (1–5)</p>
+            <button type="button" id="btn-limpiar-dif" class="btn-texto" hidden>Todos</button>
+          </div>
+          <div id="tabla-dificultad" class="tabla-dificultad" role="group" aria-label="Filtrar por dificultad"></div>
+          <p id="contador-datos" class="nota-datos">Cargando 80 encuestas…</p>
+        </div>
+      </aside>
+
+      <!-- COLUMNAS 2, 3 Y 4: HORARIOS, MAPAS Y FICHA INFERIOR -->
+      <div class="area-visual">
+        <!-- Barra horizontal de 8 horas (10:00 a 17:00) -->
+        <div id="barra-horas" class="barra-horas" role="group" aria-label="Selector horario"></div>
+
+        <!-- Dos mapas interactivos -->
+        <div id="contenedor-mapas" class="contenedor-mapas" data-vista="ambos">
+          <div class="mapa-card" id="card-chile">
+            <div class="mapa-head">
+              <strong>Chile</strong>
+              <span>Barrio Puerto · Plaza Sotomayor · Plaza Echaurren</span>
+            </div>
+            <div id="mapa-chile" class="mapa-canvas"></div>
+          </div>
+
+          <div class="mapa-card" id="card-argentina">
+            <div class="mapa-head">
+              <strong>Argentina</strong>
+              <span>Plaza Lavalle · Buenos Aires</span>
+            </div>
+            <div id="mapa-argentina" class="mapa-canvas"></div>
+          </div>
+        </div>
+
+        <!-- Sección inferior: deducción del perfil al tocar un rostro -->
+        <article id="ficha-usuario" class="ficha-usuario" aria-live="polite">
+          <div class="ficha-vacia">
+            Toca un rostro en cualquiera de los mapas para ver su reacción, edad, nombre y comentarios.
+          </div>
+        </article>
       </div>
-      <div id="visor" class="visor">
-        <div id="pila" class="pila"></div>
-        <p class="hint">Arrastra: rotar · Rueda: zoom · Clic en un emoji: perfil</p>
-        <aside id="ficha" class="ficha" aria-hidden="true"></aside>
-      </div>
+
     </div>
   </section>
 
-  <section id="glosario" class="slide">
-    <div class="reveal glosario">
-      <h2>Glosario</h2>
-      <dl>
-        <dt>Palabras</dt><dd>Emociones y aspectos que más se repiten entre los comentarios.</dd>
-        <dt>Emociones</dt><dd>Cada emoji es una persona encuestada: posición = horario y dificultad percibida (1–5); el emoji refleja la dificultad.</dd>
-        <dt>Territorio</dt><dd>Esquema del ambiente de la encuesta: calles, sentido del tránsito, paraderos, cruces y espacios de descanso (Chile y Argentina).</dd>
-        <dt>Diagrama de Venn</dt><dd>Dimensiones que influyeron en la opinión: calles y cruces, ruido e iluminación, descanso y otros aspectos.</dd>
-      </dl>
-    </div>
-  </section>
 </body>
-<script src="script.js"></script>
 </html>
