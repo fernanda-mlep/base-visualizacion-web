@@ -1,123 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tránsito de personas mayores · Chile y Argentina</title>
-
-  <!-- Tipografía Inter (incluye ExtraLight 200 y Bold 700) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Leaflet (mapas interactivos) -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-
-  <!-- SheetJS (lectura directa del Excel a JSON como respaldo) -->
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
-
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
-</head>
-<body>
-
-  <!-- CABECERA FIJA EN GRILLA DE 4 COLUMNAS -->
-  <header class="cabecera grid-4" id="cabecera">
-    <div class="col-1">
-      <a href="#inicio" class="nav-link" data-section="inicio">Inicio</a>
-    </div>
-    <div class="col-2">
-      <a href="#modelo" class="nav-link" data-section="modelo">Modelo</a>
-    </div>
-    <div class="col-4 nav-derecha">
-      <a href="about.html" class="nav-link">Investigación+</a>
-    </div>
-  </header>
-
-  <!-- MOMENTO 1: HOME / INTRODUCCIÓN -->
-  <section id="inicio" class="slide slide-home">
-    <div class="grid-4 home-contenido">
-      <h1 class="pregunta-principal">
-        ¿Cómo influyen las condiciones del entorno en el tránsito de las personas mayores?
-      </h1>
-    </div>
-    <a href="#modelo" class="flecha-bajar" aria-label="Ir al modelo de visualización">↓</a>
-  </section>
-
-  <!-- MOMENTO 2: MODELO DE VISUALIZACIÓN -->
-  <section id="modelo" class="slide slide-modelo">
-    <div class="grid-4 modelo-layout">
-
-      <!-- COLUMNA 1: CONTROLES Y DIFICULTAD 1–5 -->
-      <aside class="panel-control" aria-label="Controles del modelo">
-        <div class="panel-bloque">
-          <p class="etiqueta">Territorio</p>
-          <div class="tabla-opciones" role="group" aria-label="Seleccionar país">
-            <button type="button" class="opcion-btn activo" data-pais="ambos">Ambos países</button>
-            <button type="button" class="opcion-btn" data-pais="Chile">Solo Chile</button>
-            <button type="button" class="opcion-btn" data-pais="Argentina">Solo Argentina</button>
-          </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Observar el camino · TDS26</title>
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="css/sitio.css" />
+    <script defer src="vendor/leaflet/leaflet.min.js"></script>
+    <script defer src="assets/entrevistas.js"></script>
+    <script defer src="assets/territorios.js"></script>
+    <script defer src="js/caritas.js"></script>
+    <script defer src="js/slides.js"></script>
+    <script defer src="js/modelo.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#modelo">Saltar al modelo</a>
+    <nav class="header-nav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a><a href="#modelo">Modelo</a
+      ><a href="about.html">Ver más</a>
+    </nav>
+    <main>
+      <section id="inicio" class="slide cover">
+        <div class="hero-group">
+          <h1>
+            ¿Cómo influyen las condiciones del entorno en el
+            <em>tránsito</em> de las personas mayores?
+          </h1>
+          <div id="hero-faces" aria-hidden="true"></div>
         </div>
-
-        <div class="panel-bloque">
-          <p class="etiqueta">Capas del mapa</p>
-          <div class="tabla-capas">
-            <label class="capa-item">
-              <input type="checkbox" id="capa-usuarios" checked>
-              <span>Perfiles de usuarios</span>
-            </label>
-            <label class="capa-item">
-              <input type="checkbox" id="capa-referencias" checked>
-              <span>Hitos del sector</span>
-            </label>
-          </div>
+        <a class="down" href="#contexto" aria-label="Bajar al contexto">↓</a>
+      </section>
+      <section id="contexto" class="slide context wrap">
+        <div>
+          <div class="mini-faces" aria-hidden="true"></div>
+          <h2>Caminar la ciudad</h2>
         </div>
-
-        <div class="panel-bloque">
-          <div class="bloque-head">
-            <p class="etiqueta">Dificultad de tránsito (1–5)</p>
-            <button type="button" id="btn-limpiar-dif" class="btn-texto" hidden>Todos</button>
-          </div>
-          <div id="tabla-dificultad" class="tabla-dificultad" role="group" aria-label="Filtrar por dificultad"></div>
-          <p id="contador-datos" class="nota-datos">Cargando 80 encuestas…</p>
+        <div>
+          <p>
+            Una vereda irregular, un cruce difícil o una plaza donde descansar
+            pueden cambiar un recorrido cotidiano. A partir de 80 entrevistas en
+            el Barrio Puerto de Valparaíso y el entorno de Plaza Lavalle en
+            Buenos Aires, este modelo reúne los lugares que las personas
+            nombran, las emociones que expresan y la dificultad que perciben al
+            caminar.
+          </p>
         </div>
-      </aside>
-
-      <!-- COLUMNAS 2, 3 Y 4: HORARIOS, MAPAS Y FICHA INFERIOR -->
-      <div class="area-visual">
-        <!-- Barra horizontal de 8 horas (10:00 a 17:00) -->
-        <div id="barra-horas" class="barra-horas" role="group" aria-label="Selector horario"></div>
-
-        <!-- Dos mapas interactivos -->
-        <div id="contenedor-mapas" class="contenedor-mapas" data-vista="ambos">
-          <div class="mapa-card" id="card-chile">
-            <div class="mapa-head">
-              <strong>Chile</strong>
-              <span>Barrio Puerto · Plaza Sotomayor · Plaza Echaurren</span>
-            </div>
-            <div id="mapa-chile" class="mapa-canvas"></div>
-          </div>
-
-          <div class="mapa-card" id="card-argentina">
-            <div class="mapa-head">
-              <strong>Argentina</strong>
-              <span>Plaza Lavalle · Buenos Aires</span>
-            </div>
-            <div id="mapa-argentina" class="mapa-canvas"></div>
-          </div>
+      </section>
+      <section id="modelo" class="slide model wrap">
+        <nav class="switch" aria-label="Seleccionar recorrido">
+          <button data-country="Chile" aria-pressed="true">
+            Recorrido en Chile</button
+          ><button data-country="Argentina" aria-pressed="false">
+            Recorrido en Argentina
+          </button>
+        </nav>
+        <div class="heading">
+          <h2 id="city"></h2>
+          <span id="sector"></span>
         </div>
-
-        <!-- Sección inferior: deducción del perfil al tocar un rostro -->
-        <article id="ficha-usuario" class="ficha-usuario" aria-live="polite">
-          <div class="ficha-vacia">
-            Toca un rostro en cualquiera de los mapas para ver su reacción, edad, nombre y comentarios.
+        <div class="controls">
+          <div class="difficulty">
+            <span>Dificultad de tránsito</span>
+            <div
+              id="scale"
+              role="group"
+              aria-label="Filtrar por dificultad"
+            ></div>
           </div>
-        </article>
-      </div>
-
-    </div>
-  </section>
-
-</body>
+          <label class="hour" for="hour"
+            >Horario <output id="hour-label"></output
+            ><input type="range" id="hour" min="0" step="1" value="0"
+          /></label>
+          <div id="filter-fields"></div>
+        </div>
+        <div class="atlas">
+          <div class="map-box">
+            <div
+              id="map"
+              aria-label="Mapa interactivo de lugares mencionados"
+            ></div>
+            <button id="center">Centrar mapa</button>
+          </div>
+          <section class="profile" aria-label="Ficha de la entrevista">
+            <label for="voices" id="count"></label
+            ><select id="voices"></select>
+            <article id="card" aria-live="polite"></article>
+          </section>
+        </div>
+        <div class="end">
+          <small
+            >Rostro = dificultad declarada · Ubicación aproximada por lugar
+            mencionado.</small
+          ><a class="action" href="about.html">Ver más ↗</a>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>

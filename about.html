@@ -1,93 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Proyecto de visualización digital del Taller de Diseño de Servicios.">
-  <title>About</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Comparación de dificultad percibida y perfiles generales entre Chile y Argentina."
+    />
+    <title>Modelo comparado · Recorridos cotidianos</title>
+    <link rel="stylesheet" href="css/comparacion.css" />
+    <script defer src="assets/agregados.js"></script>
+    <script defer src="assets/entrevistas.js"></script>
 
-  <!--HOME-->
-  <section id="home" class="home">
-    <header class="grid-4 cabecera">
-      <div class="col-1">
-        <a href="#home" class="btn-nav">Home</a>
-      </div>
-      <nav class="col-3-4 nav-indice" aria-label="Índice">
-        <a href="#contexto" class="btn-nav">Contexto</a>
-        <a href="#investigacion" class="btn-nav">Investigación</a>
-        <a href="#resultados" class="btn-nav">Resultados</a>
-      </nav>
-    </header>
-
-    <div class="grid-4 hero">
-      <h1 class="titulo-principal">
-        ¿Cómo transitan el Barrio Puerto las personas mayores?
-      </h1>
-      <div class="hero-cta">
-        <a href="#parallax" class="btn-bajar" aria-label="Bajar">Explorar ↓</a>
-      </div>
-    </div>
-  </section>
-
-  <!--PARALLAX-->
-  <section id="parallax" class="parallax">
-    <div class="grid-4">
-      <div class="parallax-box" id="escenario-parallax"></div>
-    </div>
-  </section>
-
-  <!--INVESTIGACION-->
-  <section id="investigacion" class="investigacion">
-    <div class="grid-4">
-      <h2 class="titulo-seccion">Partes de la investigación</h2>
-
-      <article id="contexto" class="col-bloque col-izq">
-        <h3>01. Contexto Territorial</h3>
-        <p>
-          El Barrio Puerto presenta una topografía y trama urbana patrimonial que condiciona el desplazamiento cotidiano. Analizamos cómo las pendientes, veredas y puntos de descanso configuran la experiencia de caminar para quienes habitan el sector hace décadas.
-        </p>
-        <div class="recuadro-visual">
-          <span>[Espacio para esquema / mapa de contexto]</span>
+    <link rel="stylesheet" href="css/sitio.css" />
+    <script defer src="js/caritas.js"></script>
+    <script defer src="js/slides.js"></script>
+    <script defer src="js/comparacion.js"></script>
+  </head>
+  <body data-page="modelo">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <nav class="header-nav" aria-label="Navegación principal">
+      <a href="index.html#inicio">Inicio</a
+      ><a href="index.html#modelo">Modelo</a><a href="about.html">Ver más</a>
+    </nav>
+    <main id="contenido">
+      <section id="comparacion" class="slide about">
+        <div class="inner">
+          <div class="mini-faces" aria-hidden="true"></div>
+          <h1>Dos territorios, distintas experiencias.</h1>
+          <p>
+            En 80 entrevistas, 40 por ciudad, cada persona indicó cuán difícil
+            le resultaba transitar. La escala va de 1, menor dificultad, a 5,
+            mayor dificultad.
+          </p>
+          <h3>Dificultad media sobre 5</h3>
+          <div id="difficulty-comparison"></div>
+          <h3>Entrevistas por nivel de dificultad</h3>
+          <div id="difficulty-distribution"></div>
         </div>
-      </article>
-
-      <article id="resultados" class="col-bloque col-der">
-        <h3>02. Hallazgos y Resultados</h3>
-        <p>
-          El tránsito no es solo un traslado físico de un punto A a un punto B, sino una red de vínculos comunitarios. Los comercios de barrio, las plazas y los saludos cotidianos sostienen el sentido de seguridad y pertenencia.
-        </p>
-        <div class="recuadro-visual">
-          <span>[Espacio para esquema / síntesis de resultados]</span>
+      </section>
+      <section class="slide about">
+        <div class="inner">
+          <h2>Una misma dificultad, distintas emociones</h2>
+          <p id="emotion-total"></p>
+          <p>
+            Dos personas marcaron el nivel 2. En Valparaíso, una expresó orgullo
+            por poder salir sola. En Buenos Aires, otra recordó con nostalgia
+            las caminatas de su infancia. La carita muestra la dificultad y la
+            ficha recoge lo que sintió cada persona.
+          </p>
+          <section class="country-findings" aria-label="Hallazgos por país">
+            <article>
+              <p class="eyebrow">CHILE / 40 ENTREVISTAS</p>
+              <h2>Recorrido Chile</h2>
+              <p id="chile-finding"></p>
+            </article>
+            <article>
+              <p class="eyebrow">ARGENTINA / 40 ENTREVISTAS</p>
+              <h2>Recorrido Argentina</h2>
+              <p id="argentina-finding"></p>
+            </article>
+          </section>
         </div>
-      </article>
-    </div>
-  </section>
-
-  <!--MODELO-->
-  <section id="modelo-visual" class="modelo-visual">
-    <div class="grid-4">
-      <h2 class="titulo-seccion">Modelo Visual</h2>
-
-      <div class="modelo-wrapper">
-        <aside class="modelo-panel">
-          <div class="panel-controles">
-            <button type="button" id="btn-reset" class="btn-mini">Centrar vista</button>
-            <span class="hint">Arrastra: rotar 360° · Rueda: zoom</span>
+      </section>
+      <section class="slide about">
+        <div class="inner">
+          <h2>Quiénes caminaron y qué encontraron</h2>
+          <div class="model-lower-grid">
+            <article>
+              <h3>Edad de las personas entrevistadas</h3>
+              <div id="age-bars"></div>
+              <small>Una ficha sin edad registrada.</small>
+            </article>
+            <article>
+              <h3>Condiciones del entorno</h3>
+              <div id="environment-bars"></div>
+              <small
+                >79 fichas con respuesta. Una persona podía señalar varias
+                condiciones.</small
+              >
+            </article>
           </div>
-          <ul id="lista-capas" class="lista-capas"></ul>
-        </aside>
-
-        <div id="visor-3d" class="visor-3d">
-          <div id="pila-3d" class="pila-3d"></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <script src="script.js"></script>
-</body>
+      </section>
+      <section class="slide about">
+        <div class="inner research">
+          <div class="mini-faces" aria-hidden="true"></div>
+          <h2>El levantamiento grupal</h2>
+          <p>
+            La síntesis de rutas reúne 96 encuestas: 56 en Valparaíso y 40 en
+            Buenos Aires. La observación en terreno contabilizó 319 personas,
+            211 y 108 respectivamente. Este mapa permite consultar las 80
+            entrevistas individuales disponibles en el archivo de la
+            visualización.
+          </p>
+          <p>
+            En Barrio Puerto y en San Nicolás, alrededor de Plaza Lavalle, las
+            fichas de observación describen condiciones físicas y sensoriales.
+            Las encuestas recogen la percepción del trayecto. Las vistas por
+            calle y por superficie, descanso y orientación aportan otras
+            lecturas de esos entornos.
+          </p>
+        </div>
+        <div class="end">
+          <a class="action" href="index.html#modelo">Volver al modelo ↗</a>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>

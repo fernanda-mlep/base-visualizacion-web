@@ -1,0 +1,118 @@
+.about .inner {
+  max-width: 1000px;
+  overscroll-behavior: auto;
+}
+.about h1 {
+  font:
+    400 clamp(36px, 5vw, 72px) / 1.04 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 12px 0;
+}
+.about h3 {
+  font-size: clamp(15px, 1.6vw, 21px);
+  margin: 1.4em 0 0.6em;
+}
+.about p {
+  font:
+    400 clamp(15px, 1.4vw, 20px) / 1.45 Arial,
+    sans-serif;
+  max-width: 78ch;
+  margin: 12px 0;
+}
+.about small {
+  display: block;
+  margin-top: 12px;
+  line-height: 1.4;
+}
+.country-bar,
+.horizontal-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 32%) 1fr 44px;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.bar-track,
+.horizontal-row-track {
+  height: 8px;
+  background: #dde6d9;
+}
+.bar-fill,
+.horizontal-row-fill {
+  height: 100%;
+  background: #527863;
+}
+#difficulty-distribution,
+.country-findings,
+.model-lower-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+#difficulty-distribution {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.difficulty-mini {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.difficulty-mini strong {
+  font:
+    32px Georgia,
+    serif;
+}
+.difficulty-mini-bar {
+  width: 90%;
+  --deep-mint: #527863;
+}
+.country-findings article {
+  border-top: 1px solid #91aa96;
+}
+.country-findings .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.country-findings h2 {
+  font:
+    25px Georgia,
+    serif;
+  margin: 0;
+}
+@media (max-width: 650px) {
+  .country-findings,
+  .model-lower-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .horizontal-row {
+    margin: 7px 0;
+    font-size: 12px;
+    grid-template-columns: 42% 1fr 22px;
+  }
+  .about h3 {
+    margin: 10px 0;
+  }
+  .about .inner > h2 {
+    font-size: 30px !important;
+  }
+  .about p,
+  .about .research > p {
+    font-size: 14px !important;
+    margin: 8px 0;
+  }
+  .about small {
+    font-size: 12px;
+  }
+  .country-findings h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 365px) and (max-height: 680px) {
+  .about .inner > h2 { font-size: 24px !important; }
+  .about .inner p { font-size: 13px !important; margin: 5px 0; }
+}
